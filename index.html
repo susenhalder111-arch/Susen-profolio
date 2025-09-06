@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Susen Halder — Filmexss | Video Editor & Videographer</title>
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --muted:#9aa7b2;
+      --accent1:#7c3aed;
+      --accent2:#06b6d4;
+      --glass: rgba(255,255,255,0.04);
+      --radius: 14px;
+      --maxw:1280px;
+      --gap:20px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter, ui-sans-serif, system-ui;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(124,58,237,0.08), transparent),
+                  radial-gradient(800px 400px at 90% 90%, rgba(6,182,212,0.06), transparent),
+                  var(--bg);
+      color:#e6eef6;
+      line-height:1.45;
+      padding:0 0 40px 0;
+      min-height:100vh;
+    }
+
+    .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:100px 24px 0}
+
+    /* Header */
+    header{position:fixed;top:0;left:0;right:0;z-index:100;backdrop-filter:blur(8px);background:rgba(11,18,32,0.7);border-bottom:1px solid rgba(255,255,255,0.06)}
+    .nav{max-width:var(--maxw);margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;gap:14px;align-items:center}
+    .brand .logo{
+      width:48px;height:48px;border-radius:12px;overflow:hidden;
+    }
+    .brand h1{margin:0;font-size:18px}
+    .brand p{margin:0;color:var(--muted);font-size:13px}
+
+    nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+    .navlink{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px 12px;border-radius:10px;color:#e6eef6;text-decoration:none;font-weight:600}
+    .navlink:hover{border-color:rgba(255,255,255,0.22)}
+    .btn{background:linear-gradient(90deg,var(--accent1),var(--accent2));padding:10px 16px;border-radius:12px;border:0;color:white;font-weight:700;cursor:pointer;text-decoration:none}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1.2fr 480px;gap:36px;align-items:center;margin:0 0 36px 0}
+    .intro h2{font-size:40px;margin:0 0 8px 0;letter-spacing:-0.4px}
+    .intro h3{margin:0;color:var(--muted);font-weight:600}
+    .roles{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px}
+    .pill{background:linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));padding:8px 12px;border-radius:999px;font-weight:600;border:1px solid rgba(255,255,255,0.02)}
+
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:16px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 10px 30px rgba(2,6,23,0.6)}
+    .profile{display:flex;gap:16px;align-items:center}
+    .avatar{width:96px;height:96px;border-radius:14px;overflow:hidden;}
+    .stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+    .stat{background:var(--glass);padding:10px;border-radius:12px;font-weight:700;color:var(--muted);min-width:110px;text-align:center}
+
+    /* Sections */
+    .section{margin:36px 0}
+    .section h4{margin:0 0 12px 0}
+
+    /* About */
+    .about{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .card{background:linear-gradient(180deg,#0b1324,#0a1222);border:1px solid rgba(255,255,255,0.06);border-radius:16px;padding:16px}
+
+    /* Skills */
+    .skills-grid{display:flex;gap:12px;flex-wrap:wrap}
+    .skill{background:linear-gradient(90deg, rgba(255,255,255,0.02), transparent);padding:14px;border-radius:12px;min-width:160px}
+    .skill h5{margin:0 0 6px 0}
+    .skill p{margin:0;color:var(--muted);font-size:13px}
+
+    /* Portfolio */
+    .portfolio-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--gap)}
+    .project{position:relative;border-radius:12px;overflow:hidden;background:#071021;border:1px solid rgba(255,255,255,0.03)}
+    .project img{width:100%;height:220px;object-fit:cover;display:block}
+    .project .meta{position:absolute;left:12px;bottom:12px;background:linear-gradient(90deg, rgba(0,0,0,0.6), rgba(0,0,0,0.3));padding:8px 10px;border-radius:8px;font-weight:700}
+
+    /* Contact */
+    .contact{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
+    .contact .email{background:var(--card);padding:14px;border-radius:12px;flex:1;min-width:300px}
+    .contact .info{flex:1;min-width:280px}
+
+    footer{margin-top:36px;color:var(--muted);font-size:13px;text-align:center}
+
+    /* Responsive */
+    @media (max-width:1100px){
+      .hero{grid-template-columns:1fr}
+      .portfolio-grid{grid-template-columns:repeat(1,1fr)}
+      .hero-card{order:2}
+      .about{grid-template-columns:1fr}
+    }
+
+    /* small interactions */
+    .project:hover{transform:translateY(-6px);transition:transform 240ms ease}
+    .btn:active{transform:translateY(1px)}
+    .muted{color:var(--muted)}
+    .spacer{height:12px}
+
+    /* FX logo image */
+    .logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    /* SH avatar image */
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 14px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <div class="logo">
+          <img src="https://i.postimg.cc/NGnqSmLM/Abstract-Illustrative-Stream-Studio-Logo-2.png" alt="Filmexss Logo">
+        </div>
+        <div>
+          <h1>Filmexss</h1>
+          <p>Studio — Susen Halder</p>
+        </div>
+      </div>
+      <nav>
+        <a class="navlink" href="#home">Home</a>
+        <a class="navlink" href="#about">About</a>
+        <a class="navlink" href="#skills">Skills</a>
+        <a class="navlink" href="#portfolio">Portfolio</a>
+        <a class="navlink" href="https://drive.google.com/YOUR_CV_FILE_ID/view?usp=sharing" target="_blank" rel="noopener">CV</a>
+        <a class="btn" id="hireBtn" href="https://wa.me/8801859960199?text=Hi%20Susen,%20I%20want%20to%20hire%20you" target="_blank" rel="noopener">Hire Me</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap" id="home">
+    <main>
+      <section class="hero">
+        <div class="intro">
+          <h2>Hello — I'm <strong>Susen Halder</strong>.</h2>
+          <h3>Video Editor • Videographer • Digital Marketer</h3>
+          <p class="muted" style="margin-top:14px">I craft cinematic stories, edit compelling videos, and grow brands with high-converting digital campaigns.</p>
+          <div class="roles" style="margin-top:18px">
+            <div class="pill">Adobe Premiere Pro</div>
+            <div class="pill">DaVinci Resolve</div>
+            <div class="pill">After Effects</div>
+          </div>
+          <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap">
+            <a class="btn" href="https://wa.me/8801859960199?text=Hi%20Susen,%20I%20want%20to%20hire%20you" target="_blank" rel="noopener">Hire Me </a>
+            <a class="navlink" href="#portfolio">See Projects</a>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <div class="profile">
+            <div class="avatar">
+              <img src="https://i.postimg.cc/9Q6fhsMD/8e830265-19af-40f2-bb9a-f3610e18d425.png" alt="Susen Halder">
+            </div>
+            <div>
+              <div style="font-weight:800;font-size:16px">Susen Halder</div>
+              <div style="color:var(--muted);font-size:13px">Filmexss — Video Editor & Videographer</div>
+              <div class="stats">
+                <div class="stat">100+ Projects</div>
+                <div class="stat">5+ Years Exp</div>
+                <div class="stat">Clients Worldwide</div>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:14px">
+            <div style="font-weight:700">What I do</div>
+            <p class="muted" style="margin-top:6px;font-size:13px">End-to-end services: filming, editing, color, motion design, and paid campaigns. I focus on storytelling and measurable growth.</p>
+          </div>
+        </aside>
+      </section>
+
+      <!-- About -->
+      <section class="section" id="about">
+        <h4>About Me</h4>
+        <div class="about">
+          <div class="card">
+            <p>I'm <strong>Susen Halder</strong>, founder of <strong>Filmexss</strong>. With 5+ years of experience in video editing, cinematography, color grading, motion graphics, and digital marketing, I help brands tell powerful stories and get measurable results.</p>
+            <div class="spacer"></div>
+            <p class="muted"><strong>Location:</strong> Dhaka, Bangladesh</p>
+            <p class="muted"><strong>Email:</strong> <a href="mailto:susenhl18@gmail.com" class="navlink" style="padding:2px 8px">susenhl18@gmail.com</a></p>
+          </div>
+          <div class="card">
+            <p style="font-weight:700">Highlights</p>
+            <ul class="muted">
+              <li>Commercial & social ad edits that convert.</li>
+              <li>Color-managed workflow for consistent looks.</li>
+              <li>YouTube SEO & growth strategies.</li>
+              <li>On-set direction & cinematography.</li>
+            </ul>
+            <div class="spacer"></div>
+            <a class="btn" href="https://drive.google.com/YOUR_CV_FILE_ID/view?usp=sharing" target="_blank" rel="noopener">View CV</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills -->
+      <section class="section" id="skills">
+        <h4>Key Skills & Services</h4>
+        <div class="skills-grid">
+          <div class="skill">
+            <h5>Video Editing</h5>
+            <p class="muted">Fast cuts, pacing, storytelling, and export for platforms.</p>
+          </div>
+          <div class="skill">
+            <h5>Cinematography</h5>
+            <p class="muted">Lighting, camera movement, framing, and on-set direction.</p>
+          </div>
+          <div class="skill">
+            <h5>Color Grading</h5>
+            <p class="muted">Mood-driven LUTs, skin-tones, broadcast-ready grades.</p>
+          </div>
+          <div class="skill">
+            <h5>Motion Graphics</h5>
+            <p class="muted">Titles, lower-thirds, animated elements in After Effects.</p>
+          </div>
+          <div class="skill">
+            <h5>Digital Marketing</h5>
+            <p class="muted">YouTube SEO, ad funnels, and analytics-driven growth.</p>
+          </div>
+          <div class="skill">
+            <h5>Ads & Campaigns</h5>
+            <p class="muted">Facebook/Instagram/YouTube ad setup & optimization.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Portfolio -->
+      <section class="section" id="portfolio">
+        <h4>Selected Projects</h4>
+        <p class="muted">Click any project to open in a new tab. Replace the images and links with your own — 10 slots are ready.</p>
+
+        <div class="portfolio-grid" style="margin-top:12px">
+          <!-- 10 project placeholders: replace href / img src with your image and link -->
+          <a class="project" href="https://drive.google.com/drive/folders/14vSGYJLf-ZXMICUqnXiBR2HTlTNI79Qg?usp=sharing" target="_blank" rel="noopener">
+            <img src="https://i.postimg.cc/PrHcByTd/White-Neutral-Modern-Apartment-You-Tube-Thumbnail-2.jpg" alt="Project 1">
+            <div class="meta">Project 1</div>
+          </a>
+          <a class="project" href="https://youtu.be/G7cZ_Ip1RDM?si=cxq3EMYy89SaMuE3" target="_blank" rel="noopener">
+            <img src="https://i.postimg.cc/3rj74dwJ/Neutral-Simple-Minimalist-Real-Estate-Facebook-Cover.jpg" alt="Project 2">
+            <div class="meta">Project 2</div>
+          </a>
+          <a class="project" href="https://youtu.be/ADlBnIcA3B8?si=ti3-srPHxbc_Ahvh" target="_blank" rel="noopener">
+            <img src="https://i.postimg.cc/D0Cb75J8/Nude-Luxury-Hotel-Facebook-Cover.jpg" alt="Project 3">
+            <div class="meta">Project 3</div>
+          </a>
+          <a class="project" href="#" target="_blank" rel="noopener">
+            <img src="https://picsum.photos/seed/p4/1200/800" alt="Project 4">
+            <div class="meta">Project 4</div>
+          </a>
+          <a class="project" href="#" target="_blank" rel="noopener">
+            <img src="https://picsum.photos/seed/p5/1200/800" alt="Project 5">
+            <div class="meta">Project 5</div>
+          </a>
+          <a class="project" href="#" target="_blank" rel="noopener">
+            <img src="https://picsum.photos/seed/p6/1200/800" alt="Project 6">
+            <div class="meta">Project 6</div>
+          </a>
+          <a class="project" href="#" target="_blank" rel="noopener">
+            <img src="https://picsum.photos/seed/p7/1200/800" alt="Project 7">
+            <div class="meta">Project 7</div>
+          </a>
+          <a class="project" href="#" target="_blank" rel="noopener">
+            <img src="https://picsum.photos/seed/p8/1200/800" alt="Project 8">
+            <div class="meta">Project 8</div>
+          </a>
+          <a class="project" href="#" target="_blank" rel="noopener">
+            <img src="https://picsum.photos/seed/p9/1200/800" alt="Project 9">
+            <div class="meta">Project 9</div>
+          </a>
+          <a class="project" href="#" target="_blank" rel="noopener">
+            <img src="https://picsum.photos/seed/p10/1200/800" alt="Project 10">
+            <div class="meta">Project 10</div>
+          </a>
+        </div>
+
+      </section>
+
+      <!-- Contact -->
+      <section class="section" id="contact">
+        <h4>Contact & Hire</h4>
+        <div class="contact" style="margin-top:12px">
+          <div class="info">
+            <p class="muted">Ready to start a project? Message me on WhatsApp or send an email using the form.</p>
+            <div style="margin-top:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+              <a class="btn" href="https://wa.me/8801XXXXXXXXX?text=Hi%20Susen,%20I%20want%20to%20hire%20you" target="_blank" rel="noopener">WhatsApp</a>
+              <a class="navlink" href="mailto:susenhl18@gmail.com">Email</a>
+              <a class="navlink" href="#home">Home</a>
+            </div>
+          </div>
+
+          <div class="email">
+            <form id="contactForm" onsubmit="submitContact(event)">
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <input type="text" id="name" placeholder="Your name" required>
+                <input type="email" id="email" placeholder="Your email" required>
+                <textarea id="message" placeholder="Project details" rows="3" required></textarea>
+                <button type="submit" class="btn">Send</button>
+                <small class="muted">Your message will be emailed to <b>susenhl18@gmail.com</b>.</small>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        © <span id="year"></span> Filmexss • Designed by Susen Halder — All rights reserved.
+      </footer>
+    </main>
+  </div>
+
+  <script>
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Smooth scroll for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click',e=>{
+        const id = a.getAttribute('href');
+        if(id.length>1){ e.preventDefault(); document.querySelector(id).scrollIntoView({behavior:'smooth'}); }
+      })
+    })
+
+    // Contact form: try SMTPJS if token present, else fallback to mail client
+    function submitContact(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const from = document.getElementById('email').value.trim();
+      const msg = document.getElementById('message').value.trim();
+
+      const SECURE_TOKEN = ""; // <- Optional: add your SMTPJS SecureToken here
+
+      if(SECURE_TOKEN){
+        Email.send({
+          SecureToken: SECURE_TOKEN,
+          To : 'susenhl18@gmail.com',
+          From : from,
+          Subject : 'New message from Portfolio — ' + name,
+          Body : `Name: ${name}<br>Email: ${from}<br><br>Message:<br>${msg}`
+        }).then(()=>{ alert('Message sent successfully ✅'); e.target.reset(); })
+          .catch(()=>{ alert('Could not send via SMTP. Opening your mail app...'); fallbackMail(name, from, msg); });
+      } else {
+        fallbackMail(name, from, msg);
+      }
+    }
+
+    function fallbackMail(name, from, msg){
+      const subject = encodeURIComponent('New message from Portfolio — ' + name);
+      const body = encodeURIComponent(`From: ${name} <${from}>
+
+${msg}`);
+      window.location.href = `mailto:susenhl18@gmail.com?subject=${subject}&body=${body}`;
+    }
+  </script>
+</body>
+</html>
